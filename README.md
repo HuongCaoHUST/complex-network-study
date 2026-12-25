@@ -1,4 +1,4 @@
-# Natural Visibility Graph (NVG)
+# Complex Network Study
 
 <p align="left">
   <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy"/>
@@ -17,10 +17,10 @@ Notebooks covering the theoretical and practical foundations of complex networks
 
 | Chapter | Notebook | Topics | Run in Colab |
 | :--- | :--- | :--- | :---: |
-| Chapter 1 | [`Chapter_1.ipynb`](Fundamentals/Chapter_1.ipynb) | Building undirected/directed, unweighted/weighted networks from adjacency matrices; network metrics; DAG and bipartite networks | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/natural-visibility-graph/blob/main/Fundamentals/Chapter_1.ipynb) |
-| Chapter 2.1 | [`Chapter_2_1.ipynb`](Fundamentals/Chapter_2_1.ipynb) | Degree, density, paths/walks, shortest paths & diameter, Euler/Hamilton paths, components, max flow, graph Laplacian, random walks | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/natural-visibility-graph/blob/main/Fundamentals/Chapter_2_1.ipynb) |
-| Chapter 2.2 | [`Chapter_2_2.ipynb`](Fundamentals/Chapter_2_2.ipynb) | Centrality (Degree, Eigenvector, Katz, PageRank, Hubs & Authorities, Closeness, Betweenness), cliques/plexes/cores, transitivity & clustering, reciprocity & structural balance, structural/regular equivalence, homophily & assortativity | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/natural-visibility-graph/blob/main/Fundamentals/Chapter_2_2.ipynb) |
-| Chapter 3 | [`Chapter_3.ipynb`](Fundamentals/Chapter_3.ipynb) | Random graph model: definition, average degree & degree distribution, clustering, giant/small components, path length, limitations | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/natural-visibility-graph/blob/main/Fundamentals/Chapter_3.ipynb) |
+| Chapter 1 | [`Chapter_1.ipynb`](Fundamentals/Chapter_1.ipynb) | Building undirected/directed, unweighted/weighted networks from adjacency matrices; network metrics; DAG and bipartite networks | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Fundamentals/Chapter_1.ipynb) |
+| Chapter 2.1 | [`Chapter_2_1.ipynb`](Fundamentals/Chapter_2_1.ipynb) | Degree, density, paths/walks, shortest paths & diameter, Euler/Hamilton paths, components, max flow, graph Laplacian, random walks | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Fundamentals/Chapter_2_1.ipynb) |
+| Chapter 2.2 | [`Chapter_2_2.ipynb`](Fundamentals/Chapter_2_2.ipynb) | Centrality (Degree, Eigenvector, Katz, PageRank, Hubs & Authorities, Closeness, Betweenness), cliques/plexes/cores, transitivity & clustering, reciprocity & structural balance, structural/regular equivalence, homophily & assortativity | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Fundamentals/Chapter_2_2.ipynb) |
+| Chapter 3 | [`Chapter_3.ipynb`](Fundamentals/Chapter_3.ipynb) | Random graph model: definition, average degree & degree distribution, clustering, giant/small components, path length, limitations | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Fundamentals/Chapter_3.ipynb) |
 
 ## Part 2: Natural Visibility Graph
 
@@ -28,7 +28,7 @@ The main analysis lives in a single notebook:
 
 | Notebook | Run in Colab |
 | :--- | :---: |
-| [`Natural-Visibility-Network-For-Time-Series.ipynb`](Natural-Visibility-Network-For-Time-Series.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/natural-visibility-graph/blob/main/Natural-Visibility-Network-For-Time-Series.ipynb) |
+| [`Natural-Visibility-Network-For-Time-Series.ipynb`](Natural-Visibility-Network-For-Time-Series.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Natural-Visibility-Network-For-Time-Series.ipynb) |
 
 > **Note:** On Colab, mount Google Drive and point the notebook to the time series file (for example, `datasets/FPT_close_price.csv`) before running the analysis cells.
 
