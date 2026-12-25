@@ -39,14 +39,6 @@ $$
 y_c < y_j + \frac{(y_i - y_j)(j - c)}{j - i}
 $$
 
-Key properties:
-
-- **Undirected and connected:** consecutive points are always connected, so the graph is connected and contains the Hamiltonian path `1 - 2 - ... - N`.
-- **Geometric meaning:** `(i, j)` is an edge iff the segment between the two points lies strictly above all intermediate points.
-- **Affine invariance:** `y -> a*y + b` with `a > 0` leaves the graph unchanged.
-- **Peaks are highly connected:** high points see over nearby fluctuations and tend to have large degree.
-- **Structure reflects the series:** periodicity, trends, and volatility show up in degree, clustering, and centrality patterns.
-
 Consecutive points in the series are always connected. From this edge set the graph is built with `networkx` and analyzed with:
 
 - network structure: nodes, edges, density, degree, k-core, cliques, clustering;
