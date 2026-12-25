@@ -8,7 +8,7 @@
 
 This repository contains study notebooks on complex networks, organized into two main parts:
 
-1. **Fundamentals** — foundations of complex network analysis (representation, measures, structure of large networks, random graph models).
+1. **Fundamentals** — foundations of complex network analysis (representation, measures, structure of large networks).
 2. **Natural Visibility Graph (NVG)** — constructing and analyzing a visibility graph from a time series.
 
 ## Part 1: Fundamentals
@@ -20,7 +20,6 @@ Notebooks covering the theoretical and practical foundations of complex networks
 | Chapter 1 | [`Chapter_1.ipynb`](Fundamentals/Chapter_1.ipynb) | Building undirected/directed, unweighted/weighted networks from adjacency matrices; network metrics; DAG and bipartite networks | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Fundamentals/Chapter_1.ipynb) |
 | Chapter 2.1 | [`Chapter_2_1.ipynb`](Fundamentals/Chapter_2_1.ipynb) | Degree, density, paths/walks, shortest paths & diameter, Euler/Hamilton paths, components, max flow, graph Laplacian, random walks | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Fundamentals/Chapter_2_1.ipynb) |
 | Chapter 2.2 | [`Chapter_2_2.ipynb`](Fundamentals/Chapter_2_2.ipynb) | Centrality (Degree, Eigenvector, Katz, PageRank, Hubs & Authorities, Closeness, Betweenness), cliques/plexes/cores, transitivity & clustering, reciprocity & structural balance, structural/regular equivalence, homophily & assortativity | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Fundamentals/Chapter_2_2.ipynb) |
-| Chapter 3 | [`Chapter_3.ipynb`](Fundamentals/Chapter_3.ipynb) | Random graph model: definition, average degree & degree distribution, clustering, giant/small components, path length, limitations | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Fundamentals/Chapter_3.ipynb) |
 
 ## Part 2: Natural Visibility Graph
 
@@ -28,7 +27,7 @@ The main analysis lives in a single notebook:
 
 | Notebook | Run in Colab |
 | :--- | :---: |
-| [`Natural-Visibility-Network-For-Time-Series.ipynb`](Natural-Visibility-Network-For-Time-Series.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Natural-Visibility-Network-For-Time-Series.ipynb) |
+| [`Natural-Visibility-Network-For-Time-Series.ipynb`](Natural_Visibility_Graph/Natural-Visibility-Network-For-Time-Series.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HuongCaoHUST/complex-network-study/blob/main/Natural_Visibility_Graph/Natural-Visibility-Network-For-Time-Series.ipynb) |
 
 > **Note:** On Colab, mount Google Drive and point the notebook to the time series file (for example, `datasets/FPT_close_price.csv`) before running the analysis cells.
 
@@ -36,9 +35,17 @@ The main analysis lives in a single notebook:
 
 Each data point in the time series becomes a **node**; two nodes `i` and `j` (`i < j`) are joined by an **edge** if they "see" each other, that is, for every point `c` lying between `i` and `j`:
 
-```text
-y_c < y_j + (y_i - y_j) * (j - c) / (j - i)
-```
+$$
+y_c < y_j + \frac{(y_i - y_j)(j - c)}{j - i}
+$$
+
+Key properties:
+
+- **Undirected and connected:** consecutive points are always connected, so the graph is connected and contains the Hamiltonian path `1 - 2 - ... - N`.
+- **Geometric meaning:** `(i, j)` is an edge iff the segment between the two points lies strictly above all intermediate points.
+- **Affine invariance:** `y -> a*y + b` with `a > 0` leaves the graph unchanged.
+- **Peaks are highly connected:** high points see over nearby fluctuations and tend to have large degree.
+- **Structure reflects the series:** periodicity, trends, and volatility show up in degree, clustering, and centrality patterns.
 
 Consecutive points in the series are always connected. From this edge set the graph is built with `networkx` and analyzed with:
 
